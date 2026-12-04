@@ -111,7 +111,7 @@ def test_gb_extract_entities_ioc_yaml(builder, techui_support, type, desc, pv, m
         "bl01t-mo-motor-01",
         builder._services_dir / "bl01t-mo-motor-01/config/ioc.yaml",
     )
-    entity = builder.entities[pv]
+    entity = next(e for e in builder.entities[pv] if e.type == type)
     assert entity.type == type
     assert entity.desc == desc
     assert entity.prefix == pv
@@ -140,7 +140,7 @@ def test_gb_extract_entities_fastcs_yaml(
         "bl01t-ea-temp-01",
         builder._services_dir / "bl01t-ea-temp-01/config/fastcs.yaml",
     )
-    entity = builder.entities[pv]
+    entity = next(e for e in builder.entities[pv] if e.type == type)
     assert entity.type == type
     assert entity.desc == desc
     assert entity.prefix == pv
@@ -287,6 +287,8 @@ def test_get_entities_for_prefix_no_match(builder_with_entities):
     """Lookup of a non-existent prefix returns empty list."""
     result = builder_with_entities.get_entities_for_prefix("BL01T-NONEXISTENT-01")
     assert result == []
+    # The lookup must not add an empty entry to the registry
+    assert "BL01T-NONEXISTENT-01" not in builder_with_entities.entities
 
 
 def test_get_entities_for_prefix_root_without_root_entity(builder_with_entities):
@@ -297,3 +299,20 @@ def test_get_entities_for_prefix_root_without_root_entity(builder_with_entities)
         "BL01T-MO-DCM-01:BRAGG",
         "BL01T-MO-DCM-01:GAP",
     }
+
+
+def test_get_entities_for_prefix_shared_prefix(builder_with_entities):
+    """Entities rendering to the same prefix are all kept, not overwritten."""
+    from techui_builder.models import Entity
+
+    for temp in (":TEMP1", ":TEMP2"):
+        builder_with_entities.entities["BL01T-RS-GBC-01"].append(
+            Entity(
+                service_name="bl01t-va-ioc-01",
+                type="dlsPLC.temperature",
+                prefix="BL01T-RS-GBC-01",
+                macros={"device": "BL01T-RS-GBC-01", "temp": temp},
+            )
+        )
+    result = builder_with_entities.get_entities_for_prefix("BL01T-RS-GBC-01")
+    assert [r.macros["temp"] for r in result] == [":TEMP1", ":TEMP2"]

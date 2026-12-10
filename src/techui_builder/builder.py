@@ -1,6 +1,7 @@
 import logging
 import os
 import re
+from collections import defaultdict
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -33,7 +34,9 @@ class Builder:
 
     techui: Path = field(default=Path("techui.yaml"))
 
-    entities: dict[str, Entity] = field(default_factory=dict, init=False)
+    entities: defaultdict[str, list[Entity]] = field(
+        default_factory=lambda: defaultdict(list), init=False
+    )
     _services_dir: Path = field(init=False, repr=False)
     _write_directory: Path = field(init=False, repr=False)
 
@@ -177,20 +180,28 @@ class Builder:
                                 macros=macros,
                             )
 
-                            self.entities[prefix] = new_entity
+                            self.entities[prefix].append(new_entity)
                     break
 
     def get_entities_for_prefix(self, prefix: str) -> list[Entity]:
         """Return entities matching a full PV prefix, or all entities under a root."""
-        results = []
-        if prefix in self.entities:
-            # Exact match (no suffix) — also catches root entity in loop below
-            results.append(self.entities[prefix])
+        # Exact match (no suffix). Use get() so a missing prefix doesn't
+        # insert an empty list into the defaultdict
+        results = list(self.entities.get(prefix, []))
         # Children with suffixes (e.g. BL19I-MO-DCM-01:MOT1)
-        for entity in self.entities.values():
-            if entity.base_prefix == prefix and entity is not self.entities.get(prefix):
-                results.append(entity)
+        for key, entities in self.entities.items():
+            if key != prefix:
+                results.extend(e for e in entities if e.base_prefix == prefix)
         return results
+
+    @property
+    def entity_view(self) -> dict[str, Entity]:
+        """One representative Entity per prefix, for consumers needing a flat map."""
+        return {
+            prefix: entities[0]
+            for prefix, entities in self.entities.items()
+            if entities
+        }
 
     def _generate_screen(self, screen_name: str):
         self.generator.build_screen(screen_name)

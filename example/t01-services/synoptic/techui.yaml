@@ -38,3 +38,9 @@ components:
       X: X1
       Y: Y1
       Z: Z1
+
+  dcm:
+    label: Double Crystal Monochromator
+    prefix: BL01T-OP-DCM-01
+    extras:
+      - BL01T-MO-DCM-01

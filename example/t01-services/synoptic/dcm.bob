@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="UTF-8"?>
+  <display version="2.0.0">
+    <name>dcm</name>
+    <widget type="group" version="2.0.0">
+      <name>Double Crystal Monochromator</name>
+      <x>0</x>
+      <y>0</y>
+      <width>520</width>
+      <height>770</height>
+      <widget type="embedded" version="2.0.0">
+        <name>BRAGG</name>
+        <width>220</width>
+        <height>120</height>
+        <file>techui-support/bob/pmac/motor_embed.bob</file>
+        <macros>
+          <M>:BRAGG</M>
+          <P>BL01T-MO-DCM-01</P>
+          <label>BRAGG</label>
+          <IOC>../../../../bl01t-mo-dcm-01</IOC>
+        </macros>
+        <x>0</x>
+        <y>0</y>
+      </widget>
+      <widget type="embedded" version="2.0.0">
+        <name>GAP</name>
+        <width>220</width>
+        <height>120</height>
+        <file>techui-support/bob/pmac/motor_embed.bob</file>
+        <macros>
+          <M>:GAP</M>
+          <P>BL01T-MO-DCM-01</P>
+          <label>GAP</label>
+          <IOC>../../../../bl01t-mo-dcm-01</IOC>
+        </macros>
+        <x>0</x>
+        <y>150</y>
+      </widget>
+      <widget type="embedded" version="2.0.0">
+        <name>PITCH</name>
+        <width>220</width>
+        <height>120</height>
+        <file>techui-support/bob/pmac/motor_embed.bob</file>
+        <macros>
+          <M>:PITCH</M>
+          <P>BL01T-MO-DCM-01</P>
+          <label>PITCH</label>
+          <IOC>../../../../bl01t-mo-dcm-01</IOC>
+        </macros>
+        <x>0</x>
+        <y>300</y>
+      </widget>
+      <widget type="embedded" version="2.0.0">
+        <name>ROLL</name>
+        <width>220</width>
+        <height>120</height>
+        <file>techui-support/bob/pmac/motor_embed.bob</file>
+        <macros>
+          <M>:ROLL</M>
+          <P>BL01T-MO-DCM-01</P>
+          <label>ROLL</label>
+          <IOC>../../../../bl01t-mo-dcm-01</IOC>
+        </macros>
+        <x>0</x>
+        <y>450</y>
+      </widget>
+      <widget type="embedded" version="2.0.0">
+        <name>ENERGY</name>
+        <width>220</width>
+        <height>120</height>
+        <file>techui-support/bob/pmac/motor_embed.bob</file>
+        <macros>
+          <M>:ENERGY</M>
+          <P>BL01T-MO-DCM-01</P>
+          <label>ENERGY</label>
+          <IOC>../../../../bl01t-mo-dcm-01</IOC>
+        </macros>
+        <x>0</x>
+        <y>600</y>
+      </widget>
+      <widget type="embedded" version="2.0.0">
+        <name>OFFSET</name>
+        <width>220</width>
+        <height>120</height>
+        <file>techui-support/bob/pmac/motor_embed.bob</file>
+        <macros>
+          <M>:OFFSET</M>
+          <P>BL01T-MO-DCM-01</P>
+          <label>OFFSET</label>
+          <IOC>../../../../bl01t-mo-dcm-01</IOC>
+        </macros>
+        <x>250</x>
+        <y>0</y>
+      </widget>
+      <widget type="embedded" version="2.0.0">
+        <name>WF:1</name>
+        <width>90</width>
+        <height>20</height>
+        <file>techui-support/bob/water/flow-embed.bob</file>
+        <macros>
+          <DESC>DCM Flow 1</DESC>
+          <P>BL01T-OP-DCM-01</P>
+          <Q>:WF:1</Q>
+          <label>WF:1</label>
+          <IOC>../../../../bl01t-va-ioc-01</IOC>
+        </macros>
+        <x>250</x>
+        <y>150</y>
+      </widget>
+      <widget type="embedded" version="2.0.0">
+        <name>WF:2</name>
+        <width>90</width>
+        <height>20</height>
+        <file>techui-support/bob/water/flow-embed.bob</file>
+        <macros>
+          <DESC>DCM Flow 2</DESC>
+          <P>BL01T-OP-DCM-01</P>
+          <Q>:WF:2</Q>
+          <label>WF:2</label>
+          <IOC>../../../../bl01t-va-ioc-01</IOC>
+        </macros>
+        <x>360</x>
+        <y>150</y>
+      </widget>
+      <widget type="embedded" version="2.0.0">
+        <name>TEMP1</name>
+        <width>190</width>
+        <height>20</height>
+        <file>techui-support/bob/temperature/temperature-embed.bob</file>
+        <macros>
+          <desc>1st Crystal Inboard</desc>
+          <device>BL01T-OP-DCM-01</device>
+          <temp>:TEMP1</temp>
+          <label>TEMP1</label>
+          <IOC>../../../../bl01t-va-ioc-01</IOC>
+        </macros>
+        <x>250</x>
+        <y>200</y>
+      </widget>
+      <widget type="embedded" version="2.0.0">
+        <name>TEMP2</name>
+        <width>190</width>
+        <height>20</height>
+        <file>techui-support/bob/temperature/temperature-embed.bob</file>
+        <macros>
+          <desc>1st Crystal Outboard</desc>
+          <device>BL01T-OP-DCM-01</device>
+          <temp>:TEMP2</temp>
+          <label>TEMP2</label>
+          <IOC>../../../../bl01t-va-ioc-01</IOC>
+        </macros>
+        <x>250</x>
+        <y>250</y>
+      </widget>
+      <widget type="embedded" version="2.0.0">
+        <name>TEMP3</name>
+        <width>190</width>
+        <height>20</height>
+        <file>techui-support/bob/temperature/temperature-embed.bob</file>
+        <macros>
+          <desc>2nd Crystal Inboard</desc>
+          <device>BL01T-OP-DCM-01</device>
+          <temp>:TEMP3</temp>
+          <label>TEMP3</label>
+          <IOC>../../../../bl01t-va-ioc-01</IOC>
+        </macros>
+        <x>250</x>
+        <y>300</y>
+      </widget>
+      <widget type="embedded" version="2.0.0">
+        <name>TEMP4</name>
+        <width>190</width>
+        <height>20</height>
+        <file>techui-support/bob/temperature/temperature-embed.bob</file>
+        <macros>
+          <desc>2nd Crystal Outboard</desc>
+          <device>BL01T-OP-DCM-01</device>
+          <temp>:TEMP4</temp>
+          <label>TEMP4</label>
+          <IOC>../../../../bl01t-va-ioc-01</IOC>
+        </macros>
+        <x>250</x>
+        <y>350</y>
+      </widget>
+    </widget>
+  </display>

@@ -35,7 +35,7 @@
               <R>:CAM:</R>
               <label>CAM</label>
             </macros>
-            <file>techui-support/bob/ADAravis/ADAravis_detail.bob</file>
+            <file>../bl01t-di-cam-01/ADAravis.pvi.bob</file>
             <target>tab</target>
           </action>
         </actions>
@@ -56,7 +56,7 @@
               <R>:ROI:</R>
               <label>ROI</label>
             </macros>
-            <file>techui-support/bob/ADAravis/NDPluginROI.pvi.bob</file>
+            <file>../bl01t-di-cam-01/NDROI.pvi.bob</file>
             <target>tab</target>
           </action>
         </actions>
@@ -77,7 +77,7 @@
               <R>:STAT:</R>
               <label>STAT</label>
             </macros>
-            <file>techui-support/bob/ADAravis/NDPluginStats.pvi.bob</file>
+            <file>../bl01t-di-cam-01/NDStats.pvi.bob</file>
             <target>tab</target>
           </action>
         </actions>
@@ -98,7 +98,7 @@
               <R>:HDF5:</R>
               <label>HDF5</label>
             </macros>
-            <file>techui-support/bob/ADAravis/NDFileHDF5.pvi.bob</file>
+            <file>../bl01t-di-cam-01/NDFileHDF5.pvi.bob</file>
             <target>tab</target>
           </action>
         </actions>

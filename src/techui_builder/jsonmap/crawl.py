@@ -34,6 +34,7 @@ class CrawlContext:
     component_name: str | None
     screen: Path  # the screen being crawled
     macros: dict[str, str] = field(default_factory=dict)  # including inherited ones
+    ancestors: frozenset[Path] = frozenset()
 
     def with_screen(self, screen: Path) -> "CrawlContext":
         """A copy for crawling a screen's links, in its component if it names one."""
@@ -41,7 +42,12 @@ class CrawlContext:
         if component_name is None and screen.stem in self.components:
             component_name = screen.stem
 
-        return replace(self, screen=screen, component_name=component_name)
+        return replace(
+            self,
+            screen=screen,
+            component_name=component_name,
+            ancestors=self.ancestors | {screen.resolve()},
+        )
 
 
 def format_screen(screen: Path, synoptic_dir: Path) -> str:
@@ -68,6 +74,15 @@ def crawl_link(
     """
     macros = inherit_macros(ctx.macros, link.macros)
     screen = resolve_link(link.file, macros, ctx.screen)
+
+    if screen.resolve() in ctx.ancestors:
+        logger_.warning(f"Link {link.file} -> {screen}: cycle, not following")
+        return ScreenNode(
+            format_screen(screen, ctx.synoptic_dir),
+            display_name,
+            macros=macros,
+            error="Cycle detected, not crawled further",
+        )
 
     if not screen.is_file():
         logger_.debug(f"Link {link.file} -> {screen}: not found")

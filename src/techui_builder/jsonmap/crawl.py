@@ -1,6 +1,7 @@
 """Recursively crawl a tree of .bob screens into a tree of ScreenNodes."""
 
 import logging
+import re
 from collections.abc import Mapping
 from dataclasses import dataclass, field, replace
 from pathlib import Path
@@ -130,7 +131,9 @@ def crawl(screen: Path, ctx: CrawlContext, link_name: str | None = None) -> Scre
 
             child_node = crawl_link(link, display_name, ctx)
 
-            if link.type == WidgetType.EMBEDDED and "index" not in link.file:
+            index_re = re.compile(r"index(?:-[\w\d]+)*.bob")
+
+            if link.type == WidgetType.EMBEDDED and not index_re.match(link.file):
                 # If this embedded screen is an index file, we want it to have it's own
                 # node with nested children, so skip this
                 for embedded_child in child_node.children:

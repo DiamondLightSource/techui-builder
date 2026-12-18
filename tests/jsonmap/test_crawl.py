@@ -25,13 +25,14 @@ def test_crawl(t01_ctx):
     json_map = crawl(t01_ctx.synoptic_dir / "index.bob", t01_ctx)
 
     assert json_map.file == "index.bob"
-    assert json_map.display_name == "Display"
+    assert json_map.display_name == "Index"
     assert json_map.error == ""
     assert [(c.file, c.display_name, c.exists) for c in json_map.children] == [
         ("dcam1.bob", "Diagnostic Camera 1", True),
         ("test.bob", "Diode 1", False),
         ("temp1.bob", "Temperaure Controller 1", False),
         ("motor1.bob", "Motor Stage", True),
+        ("index-embed.bob", "Embedded_Index", True),
     ]
 
 

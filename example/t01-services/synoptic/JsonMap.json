@@ -5,17 +5,7 @@
             "file": "dcam1.bob",
             "children": [
                 {
-                    "file": "techui-support/bob/ADAravis/ProfileCursorGraphs.bob",
-                    "macros": {
-                        "P": "BL01T-DI-CAM-01",
-                        "R": ":CAM:",
-                        "label": "CAM",
-                        "IOC": "../../../../bl01t-di-cam-01"
-                    },
-                    "displayName": "CAM"
-                },
-                {
-                    "file": "techui-support/bob/ADAravis/ADAravis_detail.bob",
+                    "file": "../bl01t-di-cam-01/ADAravis.pvi.bob",
                     "macros": {
                         "P": "BL01T-DI-CAM-01",
                         "R": ":CAM:",
@@ -24,31 +14,34 @@
                     "displayName": "ADAravis Camera"
                 },
                 {
-                    "file": "techui-support/bob/ADAravis/NDPluginROI.pvi.bob",
+                    "file": "../bl01t-di-cam-01/NDROI.pvi.bob",
+                    "exists": false,
                     "macros": {
                         "P": "BL01T-DI-CAM-01",
                         "R": ":ROI:",
                         "label": "ROI"
                     },
-                    "displayName": "NDPluginROI"
+                    "displayName": "ROI"
                 },
                 {
-                    "file": "techui-support/bob/ADAravis/NDPluginStats.pvi.bob",
+                    "file": "../bl01t-di-cam-01/NDStats.pvi.bob",
+                    "exists": false,
                     "macros": {
                         "P": "BL01T-DI-CAM-01",
                         "R": ":STAT:",
                         "label": "STAT"
                     },
-                    "displayName": "NDPluginStats"
+                    "displayName": "STAT"
                 },
                 {
-                    "file": "techui-support/bob/ADAravis/NDFileHDF5.pvi.bob",
+                    "file": "../bl01t-di-cam-01/NDFileHDF5.pvi.bob",
+                    "exists": false,
                     "macros": {
                         "P": "BL01T-DI-CAM-01",
                         "R": ":HDF5:",
                         "label": "HDF5"
                     },
-                    "displayName": "NDFileHDF5"
+                    "displayName": "HDF5"
                 }
             ],
             "displayName": "Diagnostic Camera 1"
@@ -95,7 +88,18 @@
                 }
             ],
             "displayName": "Motor Stage"
+        },
+        {
+            "file": "index-embed.bob",
+            "children": [
+                {
+                    "file": "test.bob",
+                    "exists": false,
+                    "displayName": "diode2"
+                }
+            ],
+            "displayName": "Embedded_Index"
         }
     ],
-    "displayName": "Display"
+    "displayName": "Index"
 }
